@@ -1,0 +1,137 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>ГАЗ-71 • Под Кологривом</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}body{margin:0;background:#263a27;color:#fff7d9;font: bold 13px Arial,sans-serif;overflow:hidden}canvas{display:block}#world{width:100vw;height:100dvh;image-rendering:pixelated}button{background:#152222ed;border:1px solid #fff4bf54;box-shadow:0 3px 0 #1117,0 5px 16px #13210e26;border-radius:13px;color:inherit}button{cursor:pointer;font:inherit;min-height:44px;padding:0 14px}button:hover{border-color:#ffcd62}button.on,button:active{background:#ffc151;color:#162120}b{color:#ffc359;letter-spacing:1.6px}strong{font:900 36px/1.2 monospace}small{font-size:11px;color:#d4d7ba}#bar{height:5px;border-radius:3px;background:#ffffff28;margin-top:8px;overflow:hidden}#fill{height:100%;background:#ffad43;width:0}#map{position:absolute;right:16px;top:16px;padding:4px;border-radius:50%;overflow:hidden}#mini{width:clamp(110px,15vw,165px);aspect-ratio:1;border-radius:50%}#map.big{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);z-index:5;border-radius:16px;box-shadow:0 0 0 100vmax #08150dbb}#map.big canvas{width:min(90vw,80dvh);border-radius:11px}.row{display:flex;gap:8px;align-items:center}footer{position:absolute;bottom:max(19px,env(safe-area-inset-bottom));left:18px;right:18px;display:flex;justify-content:space-between;align-items:end}footer button{height:68px;width:74px;font-size:26px}#gear{width:auto;font-size:13px;height:46px}#info button{width:44px;padding:0;font-size:18px}#note{position:absolute;bottom:110px;left:50%;transform:translateX(-50%);text-align:center;max-width:92vw;width:max-content;background:#17241ee6;border-radius:10px;padding:10px 15px;line-height:1.55;pointer-events:none}#note:empty{display:none}dialog{background:#172623;color:inherit;border:1px solid #cfb67e;border-radius:18px;width:min(360px,92vw);line-height:1.55;padding:22px}dialog::backdrop{background:#061a12a8}h2{margin:0;color:#ffbf51}#gas{background:#ffbe47;color:#282817}#gas.on{background:#ffe5a2} @media(max-width:550px),(max-height:510px){footer{left:10px;right:10px}footer button{width:clamp(47px,15vw,64px);height:60px;padding:0}.row{gap:5px}#gear{padding:0 9px;font-size:11px}#map{top:10px;right:10px}#note{bottom:94px;font-size:12px}}@media(max-height:510px){#note{bottom:72px}footer{bottom:8px}}
+
+
+#mission div{display:flex;justify-content:space-between;align-items:center}
+#clock{font:bold 16px monospace}#tank{color:#86e5db}#level{height:5px;border-radius:4px}#mission section{margin-top:7px;background:#ffffff25;border-radius:4px}
+#map span{display:none}#map.big span{display:block;padding:9px;color:#ffdb78;font-size:12px}
+dialog{touch-action:pan-y;max-height:92dvh;overflow:auto}dialog *{touch-action:pan-y}
+@media(max-width:600px),(max-height:510px){}
+@media(max-height:560px){#note{bottom:76px}}
+
+
+
+@media(max-width:680px),(max-height:510px){
+
+#clock{font-size:14px}
+}
+@media(max-height:560px){}
+#discovery{position:absolute;left:50%;transform:translateX(-50%);bottom:162px;pointer-events:none;background:#142521f5;border:2px solid #ffc359;box-shadow:0 6px 20px #1116;border-radius:14px;padding:12px 18px;text-align:center;width:max-content;max-width:92vw}
+#discoveryLabel{font-size:12px}#discoveryName{font-size:clamp(16px,3vw,21px);margin-top:5px}
+@media(max-height:600px){#discovery{bottom:auto;top:104px;padding:6px 12px;max-width:60vw}#discoveryName{font-size:15px;margin-top:2px}}
+@media(max-height:430px){#discovery{top:12px;max-width:55vw}}
+#map,#mini{border-radius:13px}
+
+
+#map.big canvas{width:min(90vw,calc(100dvh - 105px))}
+#map.big span{line-height:1.45;padding:5px}
+#mapScore,#finishScore{font-size:18px}
+@media(max-height:560px){#discovery{top:auto;bottom:85px;max-width:48vw}}
+@media(max-height:430px){#discovery{top:auto;bottom:10px;left:auto;right:9px;max-width:37vw;transform:none;bottom:78px}}
+
+#bonus{color:#86e5db;display:block;margin-top:3px}
+#intro{width:min(820px,94vw);max-width:96vw;max-height:96dvh;padding:0;border:1px solid #9d8653;box-shadow:0 12px 70px #0009;background:#122621;overflow:auto}
+#intro::backdrop{background:radial-gradient(ellipse at top,#395547,#0b1717 80%)}
+#intro img{width:100%;display:block;aspect-ratio:2;object-fit:cover}
+#brief{padding:clamp(16px,3vw,26px);font-size:clamp(14px,1.7vw,17px);font-weight:500;line-height:1.4}
+#brief b{font-size:12px;letter-spacing:1.6px}
+#brief h1{font-size:clamp(32px,5vw,47px);letter-spacing:-1.6px;line-height:1;margin:7px 0 14px}
+#brief p{margin:8px 0}
+#brief em{font-style:normal;color:#ffca62;font-weight:bold}
+#go{width:100%;font-weight:800;font-size:17px;margin-top:12px;height:50px}
+@media(min-width:700px) and (max-height:750px),(orientation:landscape) and (max-height:610px){
+ #intro[open]{display:grid;grid-template-columns:44% 56%;width:min(1020px,96vw)}
+ #intro img{height:100%;object-position:53% center}
+ #brief{font-size:14px;padding:15px}#brief h1{font-size:30px}
+}
+@media(max-height:460px){#brief{font-size:12px;padding:10px}#brief p{margin:4px 0}#go{margin-top:5px;height:44px}}
+
+#leftHud{position:absolute;top:12px;left:12px;display:grid;gap:7px;width:180px}
+#mission{background:#12221edb;border:1px solid #fff4bf54;border-radius:12px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.goal{color:#ffdc91;font-size:13px}
+#score,#secretScore{font-size:23px;font-weight:900;color:#ffce61;white-space:nowrap;letter-spacing:-.6px}
+.fuel{margin-top:5px}.timer{margin-top:6px}#mission section{margin-top:4px}
+#drive{position:absolute;top:12px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;color:#fff9e8;font-size:14px;white-space:nowrap;text-shadow:0 2px 4px #101e15,1px 1px 2px #101e15,-1px -1px 2px #101e15,1px -1px 2px #101e15,-1px 1px 2px #101e15}
+#drive strong{font:bold 33px/1.05 monospace}#land{font-size:16px}#bogMeter{font-size:12px;margin:5px auto;width:90px}#bar{background:#17251ecc;margin-top:3px}
+#sound{position:relative}#sound.off:after{content:'';position:absolute;left:9px;top:20px;width:24px;height:2px;transform:rotate(-45deg);background:#ffd381;box-shadow:0 1px #162120}
+@media(max-width:540px),(max-height:510px){
+#leftHud{top:8px;left:8px;width:clamp(104px,31vw,144px);gap:5px}
+#mission{padding:6px 7px}.goal,#mission small{font-size:11px}
+#score,#secretScore{font-size:18px}#tank,#clock{font-size:12px}
+#drive{top:10px;font-size:11px}#drive strong{font-size:25px}#land{font-size:13px}
+#mini{width:clamp(88px,27vw,112px)}
+}
+@media(max-width:365px){#mission{padding:6px 4px}.goal{font-size:10px}#score,#secretScore{font-size:16px}#land{font-size:11px}}
+@media(max-height:460px) and (min-width:550px){#info{position:absolute;left:calc(100% + 6px);top:0}}
+#finish:not(.won) .victory{display:none}
+#finish.won[open]{inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;padding:2dvh 1vw;background:linear-gradient(#071c19ac,#061b17d9 55%,#051614ba),url(start.webp) center/cover;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.6dvh;text-shadow:0 2px 6px #051510;font-size:clamp(14px,2.4vmin,22px)}
+.won .brand{margin-top:auto;letter-spacing:.15em;font-size:.85em}
+.won #title{font-size:clamp(23px,5vmin,54px);color:#fff8df;line-height:1.1}
+#finalTime{color:#ffd05c;font-family:'Courier New',monospace;font-weight:900;letter-spacing:-.05em;line-height:.88;white-space:nowrap;text-shadow:0 .035em #884419,0 .06em .12em #0009;padding-right:.05em}
+.won p{margin:0}.won .hint{font-size:clamp(15px,3.2vmin,30px);line-height:1.2}
+.won .stats{display:flex;align-items:center;gap:4vw;margin-top:2dvh}
+.won #finishScore{font-size:inherit}
+#finish{--timeLimit:32dvh}
+#finish.won[open]{gap:1dvh}
+#basket{height:min(22dvh,42vw);max-width:85vw;object-fit:contain;filter:drop-shadow(0 5px 5px #08130dbb);flex:none}
+.won .stats{margin:0}
+#runOptions{display:flex;justify-content:center;gap:10px;flex-shrink:0;flex-wrap:wrap}
+#runOptions button{flex:1;min-width:132px;padding:7px 12px;line-height:1.15}
+#shuffle{background:#152c26;border-color:#ffc359;color:#fff4d6}
+#shuffle span{display:block;color:#ffcf74;font-size:.8em;margin-top:3px}
+.won #runOptions{margin:1dvh 0 auto;width:min(94vw,560px)}
+@media(max-height:650px){
+ #finish.won[open]{gap:.6dvh;padding:1dvh 1vw}
+ .won .brand{font-size:11px}
+ #basket{height:19dvh}
+ .won #runOptions{margin-top:0}
+}
+@media(max-height:450px){
+ #finish{--timeLimit:30dvh}
+ #finish.won[open]{line-height:1.15}
+ #basket{height:18dvh}
+ .won .brand{display:none}
+ .won #title{margin-top:auto;font-size:5.4dvh}
+ .won .hint{font-size:clamp(12px,4dvh,17px)}
+ .won #runOptions button{padding:4px 8px}
+}
+
+#returnSign{position:absolute;top:104px;left:50%;transform:translateX(-50%);width:min(510px,calc(100vw - 410px));pointer-events:none;text-align:center;background:#ffce60;color:#14251e;border:3px solid #14251e;border-radius:13px;box-shadow:0 0 0 2px #ffe7a4,0 6px 18px #12201d70;padding:10px 15px;font-size:clamp(16px,1.8vw,20px);line-height:1.2;text-wrap:balance}
+#returnSign b{display:block;color:inherit;letter-spacing:.04em;font-size:1.08em;margin-bottom:4px}
+#returnSign b:before{content:"";display:inline-block;width:1.32em;height:.88em;background:conic-gradient(#14251e 25%,#fff 0 50%,#14251e 0 75%,#fff 0) 0 0/.44em .44em;vertical-align:-.05em;margin-right:.45em}
+#map.big~#returnSign{display:none}
+@media(max-width:800px) and (min-height:511px){#returnSign{top:195px;width:min(460px,92vw);font-size:16px;padding:8px}}
+@media(max-width:540px){#returnSign{top:166px;font-size:15px}}
+@media(max-height:510px){#returnSign{top:clamp(52px,18dvh,80px);width:min(430px,calc(100vw - 330px));font-size:14px;padding:6px 8px}#returnSign b{font-size:14px;margin-bottom:2px}}
+@media(max-height:510px) and (max-width:640px){#returnSign{width:calc(100vw - 318px);font-size:12px;padding:4px}#returnSign b{display:none}}
+@media(max-width:480px) and (max-height:510px){#returnSign{top:auto;bottom:78px;width:90vw}}
+@media(prefers-reduced-motion:no-preference){#returnSign:not([hidden]){animation:arrival .45s ease-out}@keyframes arrival{from{opacity:0;transform:translate(-50%,-12px) scale(.92)}}}
+</style>
+<dialog id="intro" aria-labelledby="gameTitle"><img src="drive.webp" alt="ГАЗ-71 у лесной речки. В траве грибы, за берёзами синий трактор."><div id="brief"><b>ГАЗ-71 · КОЛОГРИВ</b><h1 id="gameTitle">Тихая охота</h1>
+<p>Соберите <em>30 грибов</em> и вернитесь <em>к стеле Кологрива</em>. На острове растут три лисички, а в центре топи — белый груздь. Время пойдёт с первого движения.</p>
+<p>Ищите <em>7 пасхалок</em>. Каждая даёт полбака один раз за заезд. На трёх АЗС можно заправляться сколько угодно раз.</p>
+<p>Когда останется 30% топлива, бочки и АЗС станут видны даже в тумане. Нажмите на мини-карту, чтобы её развернуть.</p>
+<p>Удерживайте ▲ и поворачивайте кнопками ◀ ▶. Для заднего хода зажмите ▼. На клавиатуре используйте стрелки или WASD.</p>
+<button class="on" id="go" autofocus>Начать поездку  →</button></div></dialog>
+<canvas id="world"></canvas>
+<div id="drive"><div><strong id="speed">00</strong> км/ч</div><span id="land">Грунтовка</span><div id="bogMeter" hidden>Колея <span id="slip"></span><div id="bar"><div id="fill"></div></div></div></div>
+<aside id="leftHud">
+<div id="mission">
+<div><span class="goal">Грибы</span><span id="score">0 / 30</span></div>
+<div id="secretsHud"><span class="goal">Пасхалки</span><span id="secretScore" aria-live="polite">0 / 7</span></div>
+<div class="fuel"><small>Топливо</small><span id="tank">100%</span></div><section><main id="level"></main></section>
+<div class="timer"><small>Время</small><span id="clock">00:00.0</span></div>
+</div>
+<div class="row" id="info"><button id="help" aria-label="Помощь">?</button><button id="sound" aria-pressed="false" aria-label="Мелодия">♫</button></div>
+</aside>
+<button id="map" aria-label="Карта"><canvas id="mini" width="500" height="500"></canvas><span>★ ПАСХАЛКИ <b id="mapScore"></b><br>Жёлтый — грибы · Голубой — бочки<br>Синяя колонка — постоянная АЗС</span></button>
+<div id="returnSign" role="status" hidden><b>Все 30 грибов собраны!</b>Вернись с урожаем к стеле Кологрива, чтобы завершить игру.</div>
+<div id="discovery" role="status" hidden><b id="discoveryLabel"></b><div id="discoveryName"></div><span id="bonus"></span></div>
+<div id="note"><b>КОСТРОМСКАЯ ОБЛАСТЬ</b><br>Окрестности Кологрива · Свободная езда</div>
+<footer><div class="row"><button data-k="a">◀</button><button data-k="d">▶</button></div><button id="gear">Пониженная</button><div class="row"><button data-k="s">▼</button><button id="gas" data-k="w">▲</button></div></footer>
+<dialog id="guide"><h2>Тихая охота</h2><b id="record"></b><p><button id="test">Проверить эффекты</button></p><div id="finds"></div><p>Подъезжайте к грибам вплотную. Соберите все 30 и вернитесь к стеле с конём на въезде в Кологрив. Финиш появится на карте. Время обратной дороги входит в результат. Проезжайте мимо АЗС в Кологриве, на севере или юго-востоке, чтобы бесплатно наполнить бак. Голубая бочка ДТ заправляет бак полностью и исчезает. Если бак пуст, заезд окончен.</p><p>Кнопка ♫ отключает только музыку. Серая область карты открывается по мере поездки. При новом заезде туман возвращается. Общий журнал сохраняется. Счётчик пасхалок начинается с нуля в каждом заезде. За каждую находку вы получаете полбака, максимум до 100%. При запасе 30% и ниже бочки видны даже в тумане. Таймер останавливается на паузе и при просмотре карты. Западный мост выдержит один проезд. Молодые ёлки можно валить, взрослые придётся объезжать.</p><p>Стрелки или WASD — движение. На телефоне удерживай газ и поворот одновременно. ▼ тормозит, затем включает задний ход.</p><p>Полоска показывает, насколько увязли гусеницы. В топи отпусти газ, включи пониженную (пробел) и сдавай назад. На воде пониженная увеличивает скорость на 50%.</p><p>Нажми на мини-карту, чтобы увидеть всю местность.</p><div class="row"><button id="home">Начать заново</button><button class="on" id="resume">Продолжить</button></div></dialog>
+<dialog id="finish" aria-labelledby="title"><b class="brand victory">ГАЗ-71 · КОЛОГРИВ · ТИХАЯ ОХОТА</b><h2 id="title"></h2>
+<div class="victory" id="finalTime"></div><img class="victory" id="basket" src="basket.webp" alt="Полная корзина лесных грибов"><p class="victory hint">Сделай скриншот, чтобы похвастаться</p>
+<div class="stats"><p id="summary"></p><p>★ ПАСХАЛКИ <b id="finishScore"></b></p></div><p id="result"></p><div id="runOptions"><button class="on" id="again">Повторить заезд</button><button id="shuffle">Новая игра <span>(новое расположение грибов)</span></button></div></dialog>
+<audio id="music" preload="auto" loop playsinline src="tune.mp3"></audio><script src="secrets.js"></script><script src="audio.js"></script><script src="mission.js"></script><script src="game.js"></script></html>
